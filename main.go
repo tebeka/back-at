@@ -82,7 +82,9 @@ func main() {
 		os.Exit(1)
 	}
 
-	start := time.Now()
+	// Strip the monotonic clock reading so elapsed time is measured against the
+	// wall clock; the monotonic clock pauses while the computer is asleep.
+	start := time.Now().Round(0)
 	duration := end.Sub(start)
 	if duration < 0 {
 		fmt.Fprintf(os.Stderr, "error: %s is in the past\n", flag.Arg(0))
